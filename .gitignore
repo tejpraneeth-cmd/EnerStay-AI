@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets, logs, PIDs & generated datasets/reports
+.env
+.env.*
+*.log
+outputs/
+data/
+artifacts/
+*.csv
+*.joblib
+.enerstay.pid
+
+# TypeScript build cache
+*.tsbuildinfo

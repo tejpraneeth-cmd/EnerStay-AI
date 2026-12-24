@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #F5F3ED;
+    --bg-card: #FFFFFF;
+    --bg-secondary: #EEECE5;
+    --accent-amber: #F2AC19;
+    --accent-gold: #D9B44A;
+    --text-primary: #262626;
+    --text-secondary: #737373;
+    --status-success: #31966D;
+    --status-success-bg: #E8F5ED;
+    --status-warning: #E9A319;
+    --status-fault: #DC5050;
+    --status-fault-bg: #FDECEC;
+    --border-subtle: #E5E2D9;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.enerstay-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #E5E2D9;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(38, 38, 38, 0.04);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.energy-flow-line {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.2s linear infinite;
+}

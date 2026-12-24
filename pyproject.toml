@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-hotel-energy"
+version = "0.4.0"
+description = "AI-Based Smart Hotel Energy Monitoring, Voltage Anomaly Detection and Intelligent Power Management System (Phase 4)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "joblib>=1.4",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "plotly>=5.20",
+    "scikit-learn>=1.5",
+    "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
