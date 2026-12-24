@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+import threading
 from typing import Any
 
 import joblib
@@ -42,15 +43,27 @@ def save_model_bundle(bundle: ModelBundle, path: str | Path) -> Path:
     return out
 
 
+_BUNDLE_CACHE_LOCK = threading.Lock()
+_BUNDLE_CACHE: dict[tuple[str, int, int], ModelBundle] = {}
+
+
 def load_model_bundle(path: str | Path) -> ModelBundle | None:
-    """Safely load a trusted local ModelBundle; return None if missing or invalid."""
+    """Safely load a trusted local ModelBundle; share immutable bundles across sessions."""
     p = Path(path)
     if not p.is_file():
         return None
     try:
+        st = p.stat()
+        cache_key = (str(p.resolve()), st.st_mtime_ns, st.st_size)
+        with _BUNDLE_CACHE_LOCK:
+            cached = _BUNDLE_CACHE.get(cache_key)
+            if cached is not None:
+                return cached
         obj = joblib.load(p)
         if not isinstance(obj, ModelBundle):
             return None
+        with _BUNDLE_CACHE_LOCK:
+            _BUNDLE_CACHE[cache_key] = obj
         return obj
     except Exception:
         return None

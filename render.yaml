@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: enerstay-ai-demo
+    runtime: docker
+    plan: free
+    branch: portfolio-deployment
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENERSTAY_PUBLIC_DEMO
+        value: "true"
+      - key: ENERSTAY_MAX_SESSIONS
+        value: "6"
+      - key: ENERSTAY_SESSION_TTL_SECONDS
+        value: "900"
+      - key: ENERSTAY_MAX_GUEST_ROOMS
+        value: "20"
+      - key: ENERSTAY_MAX_HISTORY_RECORDS
+        value: "1000"
